@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-crypto-asset-freeze
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.cryptoassetfreeze.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-crypto-asset-freeze")
+  (:iri-base "https://itonami.cloud/ns/crypto-asset-freeze#")
+
+  (class :crypto-asset-freeze/FreezeIncident
+    (:extends [:kotoba/Resource])
+    (:implements [:crypto-asset-freeze/DomainGovernedArtifact])
+    (:primary-key :crypto-asset-freeze/entityId)
+    (:required [:crypto-asset-freeze/entityId :crypto-asset-freeze/incidentTitle :crypto-asset-freeze/courtOrderCid :crypto-asset-freeze/leAgencyDid :crypto-asset-freeze/harReference :crypto-asset-freeze/openedAt :crypto-asset-freeze/status])
+    (:invariant "Every FreezeIncident must reference exactly one active CourtOrder via courtOrderCid; incidents cannot be created without a valid, non-expire")
+    (:meaning "Invariant enforcer"))
+
+  (class :crypto-asset-freeze/CourtOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:crypto-asset-freeze/DomainGovernedArtifact])
+    (:primary-key :crypto-asset-freeze/entityId)
+    (:required [:crypto-asset-freeze/entityId :crypto-asset-freeze/orderCid :crypto-asset-freeze/issuingAuthority :crypto-asset-freeze/issuedAt :crypto-asset-freeze/expiresAt :crypto-asset-freeze/isActive])
+    (:invariant "FreezeIncident creation and FreezeRequest submission require the caller DID to resolve to a registered LeAgency with isActive = true and per")
+    (:meaning "Access control gate"))
+
+  (class :crypto-asset-freeze/FreezeRequest
+    (:extends [:kotoba/Resource])
+    (:implements [:crypto-asset-freeze/DomainGovernedArtifact])
+    (:primary-key :crypto-asset-freeze/entityId)
+    (:required [:crypto-asset-freeze/entityId :crypto-asset-freeze/exchangeIdentifier :crypto-asset-freeze/walletAddresses :crypto-asset-freeze/requestedAt :crypto-asset-freeze/acknowledgedAt :crypto-asset-freeze/isAcknowledged])
+    (:invariant "Each FreezeIncident must carry a unique, non-null harReference that is validated against the issuing LeAgency's DID signature before any dow")
+    (:meaning "Per-incident authorization check"))
+
+  (class :crypto-asset-freeze/WalletTrace
+    (:extends [:kotoba/Resource])
+    (:implements [:crypto-asset-freeze/DomainGovernedArtifact])
+    (:primary-key :crypto-asset-freeze/entityId)
+    (:required [:crypto-asset-freeze/entityId :crypto-asset-freeze/walletAddress :crypto-asset-freeze/chainIdentifier :crypto-asset-freeze/traceDepth :crypto-asset-freeze/totalValueUsd :crypto-asset-freeze/tracedAt])
+    (:invariant "A WalletTrace cannot be linked to a TravelRuleCompliance record with isCompliant = false without an explicit escalation flag; non-compliant")
+    (:meaning "FATF compliance invariant"))
+
+  (class :crypto-asset-freeze/TravelRuleCompliance
+    (:extends [:kotoba/Resource])
+    (:implements [:crypto-asset-freeze/DomainGovernedArtifact])
+    (:primary-key :crypto-asset-freeze/entityId)
+    (:required [:crypto-asset-freeze/entityId :crypto-asset-freeze/originatorVasp :crypto-asset-freeze/beneficiaryVasp :crypto-asset-freeze/transferAmount :crypto-asset-freeze/isCompliant :crypto-asset-freeze/reviewedAt])
+    (:invariant "All records in FreezeIncident, FreezeRequest, and WalletTrace must carry isRestricted = true (or equivalent CUI envelope) and are excluded f")
+    (:meaning "CUI classification boundary"))
+
+  (class :crypto-asset-freeze/LeAgency
+    (:extends [:kotoba/Resource])
+    (:implements [:crypto-asset-freeze/DomainGovernedArtifact])
+    (:primary-key :crypto-asset-freeze/entityId)
+    (:required [:crypto-asset-freeze/entityId :crypto-asset-freeze/agencyName :crypto-asset-freeze/agencyDid :crypto-asset-freeze/jurisdiction :crypto-asset-freeze/registeredAt :crypto-asset-freeze/isActive])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A registered law-enforcement agency with a DID identity, authorized to open freeze incidents and sign freeze requests."))
+
+  (relation :crypto-asset-freeze/incidentHasCourtOrder
+    (:from :crypto-asset-freeze/FreezeIncident)
+    (:to :crypto-asset-freeze/CourtOrder)
+    (:foreign-key :crypto-asset-freeze/entityId))
+
+  (relation :crypto-asset-freeze/incidentHasFreezeRequest
+    (:from :crypto-asset-freeze/FreezeIncident)
+    (:to :crypto-asset-freeze/FreezeRequest)
+    (:foreign-key :crypto-asset-freeze/entityId))
+
+  (relation :crypto-asset-freeze/freezeRequestHasWalletTrace
+    (:from :crypto-asset-freeze/FreezeRequest)
+    (:to :crypto-asset-freeze/WalletTrace)
+    (:foreign-key :crypto-asset-freeze/entityId))
+
+  (relation :crypto-asset-freeze/walletTraceHasTravelRule
+    (:from :crypto-asset-freeze/WalletTrace)
+    (:to :crypto-asset-freeze/TravelRuleCompliance)
+    (:foreign-key :crypto-asset-freeze/entityId))
+
+  (relation :crypto-asset-freeze/leAgencyOpenedIncident
+    (:from :crypto-asset-freeze/LeAgency)
+    (:to :crypto-asset-freeze/FreezeIncident)
+    (:foreign-key :crypto-asset-freeze/entityId))
+
+  (action :crypto-asset-freeze/open-freeze-incident
+    (:target :crypto-asset-freeze/FreezeIncident)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new freeze incident record bound to a court order, requiring a caller DID with performer.role = law-enforcement and a valid HAR reference."))
+
+  (action :crypto-asset-freeze/submit-exchange-freeze-request
+    (:target :crypto-asset-freeze/FreezeRequest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submits a per-exchange freeze request under an existing freeze incident, specifying target wallet addresses and exchange identifier."))
+
+  (action :crypto-asset-freeze/record-wallet-trace
+    (:target :crypto-asset-freeze/WalletTrace)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an on-chain forensic tracing record to a freeze request, capturing wallet address, chain, trace depth, and estimated value."))
+
+  (action :crypto-asset-freeze/review-travel-rule-compliance
+    (:target :crypto-asset-freeze/TravelRuleCompliance)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a Travel Rule compliance record as reviewed and sets the isCompliant flag based on FATF cross-border transfer requirements."))
+
+  (action :crypto-asset-freeze/register-le-agency
+    (:target :crypto-asset-freeze/LeAgency)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new law-enforcement agency with a DID identity, jurisdiction, and active status for freeze authorization."))
+
+)

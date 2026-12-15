@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-crypto-asset-freeze-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCryptoAssetFreeze",
+  "ontologySha256": "7074b06e81bbb1b1c9643beaa876edd3b893c49027e644ca88aa2789c4e11698",
+  "ontologyMetadataSha256": "c72d265add9884d0f906b0923c7c2c4c4da32eebcac74840149fa19fb52e16fd",
+  "sdkTreeSha256": "e080f955e82edf4f969b9ac1c5bbd7c0ae0e70b5442fdd7924eb107fc5005659",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "bf62d94f123620ff890a8a16232c166e54254b4a3f19497f31838ee19e40b619"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "50f2d840c2bf60c41714e2d1d841b1bc16ff950d6ce8a83f439513f63ad0ad1d"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "a2a1db2acd8c8a0700c74a094637596204c5019ed229737b2bf1fe74fa98b190"
+    },
+    {
+      "path": "sdk/ontology/actions/openFreezeIncident.ts",
+      "sha256": "9dc0bfde730be84a690c284b5f58e2108f3a2172b656d253246f3b50437d1dbc"
+    },
+    {
+      "path": "sdk/ontology/actions/recordWalletTrace.ts",
+      "sha256": "ffa484dc03cccc3f07756a4cddcb9e86d01ff61a4e89f67c843b488e385c839c"
+    },
+    {
+      "path": "sdk/ontology/actions/registerLeAgency.ts",
+      "sha256": "8c7c62161890e7fc3fbd63d1cd1816304a60eefb6fd6f43d9f613e36cff600b5"
+    },
+    {
+      "path": "sdk/ontology/actions/reviewTravelRuleCompliance.ts",
+      "sha256": "5b98a2824370e777917a486b7903dfce4746a8bd498a84e559655f2ec7710d14"
+    },
+    {
+      "path": "sdk/ontology/actions/submitExchangeFreezeRequest.ts",
+      "sha256": "099b897ed16073332620d6d9becc2533e542326e23e242cf4da3be337ce57fbd"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "7b337daee8fa95fabba1bcad85454e483bf35faf42891fe0f29cb756bcea3ef1"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "4f6fdb2bd5287525be983612e1987a73a2d7a29adff62b6c7aaa5bc4bfa1360b"
+    },
+    {
+      "path": "sdk/ontology/objects/CourtOrder.ts",
+      "sha256": "523d7703c2e0a3479614a0b390f2e8eb989c8c35c17c19384231c5c194479929"
+    },
+    {
+      "path": "sdk/ontology/objects/FreezeIncident.ts",
+      "sha256": "6ce8060e38cfc9a536b50fa3472c4558cc01ec1ffacb84244cea988ce24129d4"
+    },
+    {
+      "path": "sdk/ontology/objects/FreezeRequest.ts",
+      "sha256": "3ec7e4eed59d13ddaa19069e161cd4122e5652493fa995fd7f75ac15698d77cb"
+    },
+    {
+      "path": "sdk/ontology/objects/LeAgency.ts",
+      "sha256": "0207347987c98bfe9d6c0c63ef6d328d7aa3ff343cd3396cddc2adf2eca07d1d"
+    },
+    {
+      "path": "sdk/ontology/objects/TravelRuleCompliance.ts",
+      "sha256": "1480472b004d457a7ebb4ef5c32dfa521cd5a5d887c04064597b0b7f3ac6f56c"
+    },
+    {
+      "path": "sdk/ontology/objects/WalletTrace.ts",
+      "sha256": "32bf3368bd9833fcee98b2be8ad9fe9f6bea95658e0b366ffdf0ac7ce74670ea"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
