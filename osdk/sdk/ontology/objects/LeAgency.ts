@@ -19,14 +19,18 @@ export namespace LeAgency {
   export type PropertyKeys =
     | 'agencyDid'
     | 'agencyName'
+    | 'canonicalTargetId'
+    | 'certificationLevel'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
-    | 'jurisdiction'
+    | 'jurisdictionScope'
+    | 'ontologyVerificationState'
     | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -47,6 +51,18 @@ export namespace LeAgency {
      *   display name: 'AgencyName'
      */
     readonly agencyName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CertificationLevel'
+     */
+    readonly certificationLevel: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +102,27 @@ export namespace LeAgency {
     /**
      *   property status: active
      *
-     *   display name: 'Jurisdiction'
+     *   display name: 'JurisdictionScope'
      */
-    readonly jurisdiction: $PropType['string'] | undefined;
+    readonly jurisdictionScope: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RegisteredAt'
      */
     readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +165,7 @@ export interface LeAgency extends $ObjectTypeDefinition {
     strictProps: LeAgency.StrictProps;
     requiredProps: 'entityId';
     apiName: 'LeAgency';
-    description: 'A registered law-enforcement agency with a DID identity, authorized to open freeze incidents and sign freeze requests.';
+    description: 'Registered law-enforcement agency record with DID identity and jurisdictional scope.';
     displayName: 'Law Enforcement Agency';
     icon: {
       type: 'blueprint';
@@ -146,10 +174,10 @@ export interface LeAgency extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       openedIncidents: $ObjectMetadata.Link<FreezeIncident, true>;
@@ -170,6 +198,18 @@ export interface LeAgency extends $ObjectTypeDefinition {
        *   display name: 'AgencyName'
        */
       agencyName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CertificationLevel'
+       */
+      certificationLevel: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +249,27 @@ export interface LeAgency extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Jurisdiction'
+       *   display name: 'JurisdictionScope'
        */
-      jurisdiction: $PropertyDef<'string', 'nullable', 'single'>;
+      jurisdictionScope: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RegisteredAt'
        */
       registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

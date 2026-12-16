@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FreezeRequest } from './FreezeRequest.js';
-import type { TravelRuleCompliance } from './TravelRuleCompliance.js';
+import type { FreezeIncident } from './FreezeIncident.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,25 +17,34 @@ import type {
 
 export namespace WalletTrace {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'chainIdentifier'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isFlaggedForReview'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'totalValueUsd'
     | 'tracedAt'
-    | 'traceDepth'
+    | 'transactionCount'
     | 'updatedAt'
     | 'validationDigest'
     | 'walletAddress';
 
   export interface Links {
-    readonly freezeRequest: $SingleLinkAccessor<FreezeRequest>;
-    readonly travelRuleRecords: TravelRuleCompliance.ObjectSet;
+    readonly incidentRecord: $SingleLinkAccessor<FreezeIncident>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,6 +84,24 @@ export namespace WalletTrace {
     /**
      *   property status: active
      *
+     *   display name: 'IsFlaggedForReview'
+     */
+    readonly isFlaggedForReview: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'TotalValueUsd'
      */
     readonly totalValueUsd: $PropType['double'] | undefined;
@@ -88,9 +114,9 @@ export namespace WalletTrace {
     /**
      *   property status: active
      *
-     *   display name: 'TraceDepth'
+     *   display name: 'TransactionCount'
      */
-    readonly traceDepth: $PropType['integer'] | undefined;
+    readonly transactionCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -139,8 +165,8 @@ export interface WalletTrace extends $ObjectTypeDefinition {
     strictProps: WalletTrace.StrictProps;
     requiredProps: 'entityId';
     apiName: 'WalletTrace';
-    description: 'An on-chain forensic tracing record linking wallet addresses to transaction history relevant to a freeze incident.';
-    displayName: 'Wallet Trace Record';
+    description: 'On-chain forensic tracing record linking wallet addresses to transactions under investigation.';
+    displayName: 'Wallet Trace';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,19 +174,24 @@ export interface WalletTrace extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      freezeRequest: $ObjectMetadata.Link<FreezeRequest, false>;
-      travelRuleRecords: $ObjectMetadata.Link<TravelRuleCompliance, true>;
+      incidentRecord: $ObjectMetadata.Link<FreezeIncident, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,6 +231,24 @@ export interface WalletTrace extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsFlaggedForReview'
+       */
+      isFlaggedForReview: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'TotalValueUsd'
        */
       totalValueUsd: $PropertyDef<'double', 'nullable', 'single'>;
@@ -212,9 +261,9 @@ export interface WalletTrace extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TraceDepth'
+       *   display name: 'TransactionCount'
        */
-      traceDepth: $PropertyDef<'integer', 'nullable', 'single'>;
+      transactionCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

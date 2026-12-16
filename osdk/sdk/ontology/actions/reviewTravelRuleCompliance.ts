@@ -11,8 +11,20 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace reviewTravelRuleCompliance {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    beneficiaryVasp: {
-      displayName: 'BeneficiaryVasp';
+    assessedAt: {
+      displayName: 'AssessedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    complianceStatus: {
+      displayName: 'ComplianceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -41,35 +53,41 @@ export namespace reviewTravelRuleCompliance {
       nullable: false;
       type: 'string';
     };
+    fatfGuidanceVersion: {
+      displayName: 'FatfGuidanceVersion';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isCompliant: {
-      displayName: 'IsCompliant';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    remediationRequired: {
+      displayName: 'RemediationRequired';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    originatorVasp: {
-      displayName: 'OriginatorVasp';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    reviewedAt: {
-      displayName: 'ReviewedAt';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    transferAmount: {
-      displayName: 'TransferAmount';
+    reviewerAgencyDid: {
+      displayName: 'ReviewerAgencyDid';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -83,13 +101,23 @@ export namespace reviewTravelRuleCompliance {
       nullable: false;
       type: 'string';
     };
+    violationCount: {
+      displayName: 'ViolationCount';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
   };
 
   /**
-   * Marks a Travel Rule compliance record as reviewed and sets the isCompliant flag based on FATF cross-border transfer requirements.
+   * Performs or updates a FATF Travel Rule compliance assessment for a freeze request.
    */
   export interface Params {
-    readonly beneficiaryVasp: ActionParam.PrimitiveType<'string'>;
+    readonly assessedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly complianceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -99,25 +127,29 @@ export namespace reviewTravelRuleCompliance {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly fatfGuidanceVersion: ActionParam.PrimitiveType<'string'>;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isCompliant?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly originatorVasp: ActionParam.PrimitiveType<'string'>;
+    readonly remediationRequired?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly reviewedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly transferAmount: ActionParam.PrimitiveType<'double'>;
+    readonly reviewerAgencyDid?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly violationCount?: ActionParam.PrimitiveType<'integer'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a Travel Rule compliance record as reviewed and sets the isCompliant flag based on FATF cross-border transfer requirements.
+     * Performs or updates a FATF Travel Rule compliance assessment for a freeze request.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: reviewTravelRuleCompliance.Params,
@@ -132,29 +164,33 @@ export namespace reviewTravelRuleCompliance {
 }
 
 /**
- * Marks a Travel Rule compliance record as reviewed and sets the isCompliant flag based on FATF cross-border transfer requirements.
+ * Performs or updates a FATF Travel Rule compliance assessment for a freeze request.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} beneficiaryVasp
+ * @param {ActionParam.PrimitiveType<"timestamp">} assessedAt
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} complianceStatus
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"string">} fatfGuidanceVersion
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isCompliant]
- * @param {ActionParam.PrimitiveType<"string">} originatorVasp
- * @param {ActionParam.PrimitiveType<"timestamp">} [reviewedAt]
- * @param {ActionParam.PrimitiveType<"double">} transferAmount
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"boolean">} [remediationRequired]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [reviewerAgencyDid]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"integer">} [violationCount]
  */
 export interface reviewTravelRuleCompliance extends ActionDefinition<reviewTravelRuleCompliance.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'reviewTravelRuleCompliance';
-    description: 'Marks a Travel Rule compliance record as reviewed and sets the isCompliant flag based on FATF cross-border transfer requirements.';
+    description: 'Performs or updates a FATF Travel Rule compliance assessment for a freeze request.';
     displayName: 'Review Travel Rule Compliance';
     modifiedEntities: {
       TravelRuleCompliance: {

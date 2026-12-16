@@ -3,7 +3,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { CourtOrder } from './CourtOrder.js';
 import type { FreezeRequest } from './FreezeRequest.js';
+import type { WalletTrace } from './WalletTrace.js';
 import type { LeAgency } from './LeAgency.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,33 +22,39 @@ import type {
 
 export namespace FreezeIncident {
   export type PropertyKeys =
-    | 'courtOrderCid'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'harReference'
-    | 'incidentTitle'
-    | 'leAgencyDid'
+    | 'incidentCode'
+    | 'ontologyVerificationState'
     | 'openedAt'
+    | 'openedByAgencyDid'
+    | 'repositoryAnchorId'
+    | 'severityLevel'
     | 'status'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly agency: $SingleLinkAccessor<LeAgency>;
+    readonly agencyRecord: $SingleLinkAccessor<LeAgency>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly courtOrders: CourtOrder.ObjectSet;
     readonly freezeRequests: FreezeRequest.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly walletTraces: WalletTrace.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CourtOrderCid'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly courtOrderCid: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,21 +94,39 @@ export namespace FreezeIncident {
     /**
      *   property status: active
      *
-     *   display name: 'IncidentTitle'
+     *   display name: 'IncidentCode'
      */
-    readonly incidentTitle: $PropType['string'] | undefined;
+    readonly incidentCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LeAgencyDid'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly leAgencyDid: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'OpenedAt'
      */
     readonly openedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OpenedByAgencyDid'
+     */
+    readonly openedByAgencyDid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SeverityLevel'
+     */
+    readonly severityLevel: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -148,7 +175,7 @@ export interface FreezeIncident extends $ObjectTypeDefinition {
     strictProps: FreezeIncident.StrictProps;
     requiredProps: 'entityId';
     apiName: 'FreezeIncident';
-    description: 'A law-enforcement incident record that initiates a blockchain asset-freeze investigation, bound to a court order and signed by an LE-agency DID.';
+    description: 'Top-level incident record opened by a law-enforcement agency to initiate a blockchain asset freeze investigation.';
     displayName: 'Freeze Incident';
     icon: {
       type: 'blueprint';
@@ -157,15 +184,18 @@ export interface FreezeIncident extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      agency: $ObjectMetadata.Link<LeAgency, false>;
+      agencyRecord: $ObjectMetadata.Link<LeAgency, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       courtOrders: $ObjectMetadata.Link<CourtOrder, true>;
       freezeRequests: $ObjectMetadata.Link<FreezeRequest, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      walletTraces: $ObjectMetadata.Link<WalletTrace, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -174,9 +204,9 @@ export interface FreezeIncident extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CourtOrderCid'
+       *   display name: 'CanonicalTargetId'
        */
-      courtOrderCid: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,21 +246,39 @@ export interface FreezeIncident extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IncidentTitle'
+       *   display name: 'IncidentCode'
        */
-      incidentTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      incidentCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LeAgencyDid'
+       *   display name: 'OntologyVerificationState'
        */
-      leAgencyDid: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'OpenedAt'
        */
       openedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OpenedByAgencyDid'
+       */
+      openedByAgencyDid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SeverityLevel'
+       */
+      severityLevel: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

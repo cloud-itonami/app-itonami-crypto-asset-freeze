@@ -1,10 +1,10 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-crypto-asset-freeze-v1",
   "ontologyApiName": "cloudItonamiAppItonamiCryptoAssetFreeze",
-  "ontologySha256": "7074b06e81bbb1b1c9643beaa876edd3b893c49027e644ca88aa2789c4e11698",
-  "ontologyMetadataSha256": "c72d265add9884d0f906b0923c7c2c4c4da32eebcac74840149fa19fb52e16fd",
-  "sdkTreeSha256": "e080f955e82edf4f969b9ac1c5bbd7c0ae0e70b5442fdd7924eb107fc5005659",
-  "fileCount": 19,
+  "ontologySha256": "522b690c39b5e1e983327f19e0a3e357b0935d19e854c9bc36afeea8fac9b01d",
+  "ontologyMetadataSha256": "9b49e2ff64c98f9fa1d488baaa75b393f2bcd6c8ec8865bcb49ece5f19a379f4",
+  "sdkTreeSha256": "4b80d9d2208fb9f4f053dbfd3c081e97dd19a6afe35be262f4237d3ec2972315",
+  "fileCount": 21,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
@@ -12,7 +12,7 @@
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "50f2d840c2bf60c41714e2d1d841b1bc16ff950d6ce8a83f439513f63ad0ad1d"
+      "sha256": "c91d22699acf4560a29fd70bc53157fefa864454d09c7437a97947a8aff301ed"
     },
     {
       "path": "sdk/ontology/actions.ts",
@@ -20,23 +20,23 @@
     },
     {
       "path": "sdk/ontology/actions/openFreezeIncident.ts",
-      "sha256": "9dc0bfde730be84a690c284b5f58e2108f3a2172b656d253246f3b50437d1dbc"
+      "sha256": "defd24f6fa96f82b56796f715cc02a2f6503ec2be242131549a5416ff2ddb230"
     },
     {
       "path": "sdk/ontology/actions/recordWalletTrace.ts",
-      "sha256": "ffa484dc03cccc3f07756a4cddcb9e86d01ff61a4e89f67c843b488e385c839c"
+      "sha256": "2dcd72f874c6a5473d99ca76a2209272f81bbc5ad0c3792887b19bdfdb840c16"
     },
     {
       "path": "sdk/ontology/actions/registerLeAgency.ts",
-      "sha256": "8c7c62161890e7fc3fbd63d1cd1816304a60eefb6fd6f43d9f613e36cff600b5"
+      "sha256": "cb01c727732876eb1604785f17eb65ebcac36e0779145349f2cf37f63b6006fb"
     },
     {
       "path": "sdk/ontology/actions/reviewTravelRuleCompliance.ts",
-      "sha256": "5b98a2824370e777917a486b7903dfce4746a8bd498a84e559655f2ec7710d14"
+      "sha256": "8099e1d35a4597f34797b14c133d65de77817e4b2ffa0443eeb559e3a0938b01"
     },
     {
       "path": "sdk/ontology/actions/submitExchangeFreezeRequest.ts",
-      "sha256": "099b897ed16073332620d6d9becc2533e542326e23e242cf4da3be337ce57fbd"
+      "sha256": "c2c70880d5f5d95ed3a09d181c3755284bd45a0c0e5ce22b4be5176014741039"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -48,35 +48,43 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "7b337daee8fa95fabba1bcad85454e483bf35faf42891fe0f29cb756bcea3ef1"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "4f6fdb2bd5287525be983612e1987a73a2d7a29adff62b6c7aaa5bc4bfa1360b"
+      "sha256": "4a483a714a7435c44433cdfe67f04ec7e0557e9ca08533938ad410a8e014437e"
     },
     {
       "path": "sdk/ontology/objects/CourtOrder.ts",
-      "sha256": "523d7703c2e0a3479614a0b390f2e8eb989c8c35c17c19384231c5c194479929"
+      "sha256": "621c09207d16ef83b61fb7b23f4eeb694805024249af859b661b6e505288204a"
     },
     {
       "path": "sdk/ontology/objects/FreezeIncident.ts",
-      "sha256": "6ce8060e38cfc9a536b50fa3472c4558cc01ec1ffacb84244cea988ce24129d4"
+      "sha256": "cac360400dd01263697f54bc6f9c7a3de3c2386ff9fb36dbedfbf97d6093cd08"
     },
     {
       "path": "sdk/ontology/objects/FreezeRequest.ts",
-      "sha256": "3ec7e4eed59d13ddaa19069e161cd4122e5652493fa995fd7f75ac15698d77cb"
+      "sha256": "8071d6629ea1fce238b6aa2ef7cfcbcf55f40a450b0d27b215ceace550470a56"
     },
     {
       "path": "sdk/ontology/objects/LeAgency.ts",
-      "sha256": "0207347987c98bfe9d6c0c63ef6d328d7aa3ff343cd3396cddc2adf2eca07d1d"
+      "sha256": "02684159f3aba6ee69481d1dd7a0dfd4ec76335eed996e2450e93f3a0a2008f5"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "e263c1ba1bc8a9aaa6a2683f7ad0d037b966717db70d150db46e0a411568c7ce"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "7819059782817dc396b536254a9c63630c405ad3b0ee05ed79fff0e4983db967"
     },
     {
       "path": "sdk/ontology/objects/TravelRuleCompliance.ts",
-      "sha256": "1480472b004d457a7ebb4ef5c32dfa521cd5a5d887c04064597b0b7f3ac6f56c"
+      "sha256": "c37afb439931e5473da8f7e530cde815d930d87496aec60f1f6ef9f6b9b3d3cb"
     },
     {
       "path": "sdk/ontology/objects/WalletTrace.ts",
-      "sha256": "32bf3368bd9833fcee98b2be8ad9fe9f6bea95658e0b366ffdf0ac7ce74670ea"
+      "sha256": "1f6d4c1d6849e6920c8923347fe2ec5b6eff8d20e4b87a6991aa62c2ae65af0f"
     },
     {
       "path": "sdk/ontology/queries.ts",

@@ -14,7 +14,9 @@ export {
   CourtOrder,
   FreezeIncident,
   FreezeRequest,
+  RepositoryAnchor,
   LeAgency,
+  SekaiShushuDomain,
   TravelRuleCompliance,
   WalletTrace,
 } from './ontology/objects.js';
