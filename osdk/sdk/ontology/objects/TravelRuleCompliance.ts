@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WalletTrace } from './WalletTrace.js';
+import type { FreezeRequest } from './FreezeRequest.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +17,46 @@ import type {
 
 export namespace TravelRuleCompliance {
   export type PropertyKeys =
-    | 'beneficiaryVasp'
+    | 'assessedAt'
+    | 'canonicalTargetId'
+    | 'complianceStatus'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'fatfGuidanceVersion'
     | 'governanceStatus'
-    | 'isCompliant'
-    | 'originatorVasp'
-    | 'reviewedAt'
-    | 'transferAmount'
+    | 'ontologyVerificationState'
+    | 'remediationRequired'
+    | 'repositoryAnchorId'
+    | 'reviewerAgencyDid'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'violationCount';
 
   export interface Links {
-    readonly walletTrace: $SingleLinkAccessor<WalletTrace>;
+    readonly freezeRequest: $SingleLinkAccessor<FreezeRequest>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BeneficiaryVasp'
+     *   display name: 'AssessedAt'
      */
-    readonly beneficiaryVasp: $PropType['string'] | undefined;
+    readonly assessedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ComplianceStatus'
+     */
+    readonly complianceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +84,39 @@ export namespace TravelRuleCompliance {
     /**
      *   property status: active
      *
+     *   display name: 'FatfGuidanceVersion'
+     */
+    readonly fatfGuidanceVersion: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsCompliant'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isCompliant: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OriginatorVasp'
+     *   display name: 'RemediationRequired'
      */
-    readonly originatorVasp: $PropType['string'] | undefined;
+    readonly remediationRequired: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly reviewedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TransferAmount'
+     *   display name: 'ReviewerAgencyDid'
      */
-    readonly transferAmount: $PropType['double'] | undefined;
+    readonly reviewerAgencyDid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,6 +129,12 @@ export namespace TravelRuleCompliance {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ViolationCount'
+     */
+    readonly violationCount: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,8 +165,8 @@ export interface TravelRuleCompliance extends $ObjectTypeDefinition {
     strictProps: TravelRuleCompliance.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TravelRuleCompliance';
-    description: 'A FATF Travel Rule compliance record tracking whether a transaction meets cross-border transfer reporting requirements.';
-    displayName: 'Travel Rule Compliance Record';
+    description: 'FATF Travel Rule compliance assessment record for a specific transaction or exchange interaction.';
+    displayName: 'Travel Rule Compliance';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,13 +174,13 @@ export interface TravelRuleCompliance extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      walletTrace: $ObjectMetadata.Link<WalletTrace, false>;
+      freezeRequest: $ObjectMetadata.Link<FreezeRequest, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +189,21 @@ export interface TravelRuleCompliance extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BeneficiaryVasp'
+       *   display name: 'AssessedAt'
        */
-      beneficiaryVasp: $PropertyDef<'string', 'nullable', 'single'>;
+      assessedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ComplianceStatus'
+       */
+      complianceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +231,39 @@ export interface TravelRuleCompliance extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FatfGuidanceVersion'
+       */
+      fatfGuidanceVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsCompliant'
+       *   display name: 'OntologyVerificationState'
        */
-      isCompliant: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OriginatorVasp'
+       *   display name: 'RemediationRequired'
        */
-      originatorVasp: $PropertyDef<'string', 'nullable', 'single'>;
+      remediationRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      reviewedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TransferAmount'
+       *   display name: 'ReviewerAgencyDid'
        */
-      transferAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      reviewerAgencyDid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,6 +276,12 @@ export interface TravelRuleCompliance extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ViolationCount'
+       */
+      violationCount: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.TravelRuleCompliance';
     status: 'ACTIVE';

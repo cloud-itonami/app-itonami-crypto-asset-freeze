@@ -2,7 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { FreezeIncident } from './FreezeIncident.js';
-import type { WalletTrace } from './WalletTrace.js';
+import type { TravelRuleCompliance } from './TravelRuleCompliance.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,21 +19,23 @@ import type {
 export namespace FreezeRequest {
   export type PropertyKeys =
     | 'acknowledgedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'exchangeIdentifier'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAcknowledged'
-    | 'requestedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'requestStatus'
+    | 'submittedAt'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'walletAddresses';
+    | 'validationDigest';
 
   export interface Links {
-    readonly incident: $SingleLinkAccessor<FreezeIncident>;
-    readonly walletTraces: WalletTrace.ObjectSet;
+    readonly complianceRecords: TravelRuleCompliance.ObjectSet;
+    readonly incidentRecord: $SingleLinkAccessor<FreezeIncident>;
   }
 
   export interface Props {
@@ -43,6 +45,12 @@ export namespace FreezeRequest {
      *   display name: 'AcknowledgedAt'
      */
     readonly acknowledgedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,15 +90,27 @@ export namespace FreezeRequest {
     /**
      *   property status: active
      *
-     *   display name: 'IsAcknowledged'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isAcknowledged: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequestedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly requestedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RequestStatus'
+     */
+    readonly requestStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SubmittedAt'
+     */
+    readonly submittedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -103,12 +123,6 @@ export namespace FreezeRequest {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WalletAddresses'
-     */
-    readonly walletAddresses: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -139,7 +153,7 @@ export interface FreezeRequest extends $ObjectTypeDefinition {
     strictProps: FreezeRequest.StrictProps;
     requiredProps: 'entityId';
     apiName: 'FreezeRequest';
-    description: 'A per-exchange freeze request derived from a freeze incident, specifying which wallets to freeze and which exchange to act upon.';
+    description: 'Per-exchange freeze request submitted to a specific exchange under a court order and incident.';
     displayName: 'Freeze Request';
     icon: {
       type: 'blueprint';
@@ -148,14 +162,14 @@ export interface FreezeRequest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      incident: $ObjectMetadata.Link<FreezeIncident, false>;
-      walletTraces: $ObjectMetadata.Link<WalletTrace, true>;
+      complianceRecords: $ObjectMetadata.Link<TravelRuleCompliance, true>;
+      incidentRecord: $ObjectMetadata.Link<FreezeIncident, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,6 +181,12 @@ export interface FreezeRequest extends $ObjectTypeDefinition {
        *   display name: 'AcknowledgedAt'
        */
       acknowledgedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,15 +226,27 @@ export interface FreezeRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAcknowledged'
+       *   display name: 'OntologyVerificationState'
        */
-      isAcknowledged: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequestedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      requestedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RequestStatus'
+       */
+      requestStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SubmittedAt'
+       */
+      submittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,12 +259,6 @@ export interface FreezeRequest extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WalletAddresses'
-       */
-      walletAddresses: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.FreezeRequest';
     status: 'ACTIVE';

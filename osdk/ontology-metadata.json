@@ -2,7 +2,7 @@
   "actionTypes": {
     "open-freeze-incident": {
       "apiName": "open-freeze-incident",
-      "description": "Creates a new freeze incident record bound to a court order, requiring a caller DID with performer.role = law-enforcement and a valid HAR reference.",
+      "description": "Creates a new freeze incident record under a law-enforcement agency DID with a per-incident HAR reference.",
       "displayName": "Open Freeze Incident",
       "operations": [
         {
@@ -11,13 +11,13 @@
         }
       ],
       "parameters": {
-        "courtOrderCid": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CourtOrderCid",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -115,25 +115,25 @@
           },
           "description": "",
           "displayName": "HarReference",
+          "required": true,
+          "typeClasses": []
+        },
+        "incidentCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "IncidentCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
-          "typeClasses": []
-        },
-        "incidentTitle": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "IncidentTitle",
-          "required": true,
-          "typeClasses": []
-        },
-        "leAgencyDid": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "LeAgencyDid",
-          "required": true,
           "typeClasses": []
         },
         "openedAt": {
@@ -142,6 +142,33 @@
           },
           "description": "",
           "displayName": "OpenedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "openedByAgencyDid": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OpenedByAgencyDid",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "severityLevel": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "SeverityLevel",
           "required": false,
           "typeClasses": []
         },
@@ -178,7 +205,7 @@
     },
     "record-wallet-trace": {
       "apiName": "record-wallet-trace",
-      "description": "Appends an on-chain forensic tracing record to a freeze request, capturing wallet address, chain, trace depth, and estimated value.",
+      "description": "Records an on-chain forensic trace linking a wallet address to transactions under investigation.",
       "displayName": "Record Wallet Trace",
       "operations": [
         {
@@ -187,6 +214,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "chainIdentifier": {
           "dataType": {
             "type": "string"
@@ -285,6 +321,33 @@
             }
           }
         },
+        "isFlaggedForReview": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsFlaggedForReview",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "totalValueUsd": {
           "dataType": {
             "type": "double"
@@ -294,21 +357,21 @@
           "required": false,
           "typeClasses": []
         },
-        "traceDepth": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "TraceDepth",
-          "required": true,
-          "typeClasses": []
-        },
         "tracedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "TracedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "transactionCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TransactionCount",
           "required": false,
           "typeClasses": []
         },
@@ -345,7 +408,7 @@
     },
     "register-le-agency": {
       "apiName": "register-le-agency",
-      "description": "Registers a new law-enforcement agency with a DID identity, jurisdiction, and active status for freeze authorization.",
+      "description": "Registers a new law-enforcement agency with DID identity, jurisdictional scope, and certification level.",
       "displayName": "Register Law Enforcement Agency",
       "operations": [
         {
@@ -370,6 +433,24 @@
           "description": "",
           "displayName": "AgencyName",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "certificationLevel": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "CertificationLevel",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -470,13 +551,22 @@
           "required": false,
           "typeClasses": []
         },
-        "jurisdiction": {
+        "jurisdictionScope": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Jurisdiction",
-          "required": true,
+          "displayName": "JurisdictionScope",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "registeredAt": {
@@ -485,6 +575,15 @@
           },
           "description": "",
           "displayName": "RegisteredAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -512,7 +611,7 @@
     },
     "review-travel-rule-compliance": {
       "apiName": "review-travel-rule-compliance",
-      "description": "Marks a Travel Rule compliance record as reviewed and sets the isCompliant flag based on FATF cross-border transfer requirements.",
+      "description": "Performs or updates a FATF Travel Rule compliance assessment for a freeze request.",
       "displayName": "Review Travel Rule Compliance",
       "operations": [
         {
@@ -521,12 +620,30 @@
         }
       ],
       "parameters": {
-        "beneficiaryVasp": {
+        "assessedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "AssessedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BeneficiaryVasp",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "complianceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ComplianceStatus",
           "required": true,
           "typeClasses": []
         },
@@ -584,6 +701,15 @@
             }
           }
         },
+        "fatfGuidanceVersion": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FatfGuidanceVersion",
+          "required": true,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -619,40 +745,40 @@
             }
           }
         },
-        "isCompliant": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsCompliant",
-          "required": false,
-          "typeClasses": []
-        },
-        "originatorVasp": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "OriginatorVasp",
-          "required": true,
-          "typeClasses": []
-        },
-        "reviewedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ReviewedAt",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "transferAmount": {
+        "remediationRequired": {
           "dataType": {
-            "type": "double"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "TransferAmount",
-          "required": true,
+          "displayName": "RemediationRequired",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "reviewerAgencyDid": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReviewerAgencyDid",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -672,6 +798,15 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "violationCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ViolationCount",
+          "required": false,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.review-travel-rule-compliance",
@@ -679,7 +814,7 @@
     },
     "submit-exchange-freeze-request": {
       "apiName": "submit-exchange-freeze-request",
-      "description": "Submits a per-exchange freeze request under an existing freeze incident, specifying target wallet addresses and exchange identifier.",
+      "description": "Submits a freeze request to a specific exchange, binding it to a court order CID and incident.",
       "displayName": "Submit Exchange Freeze Request",
       "operations": [
         {
@@ -694,6 +829,15 @@
           },
           "description": "",
           "displayName": "AcknowledgedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -795,21 +939,39 @@
             }
           }
         },
-        "isAcknowledged": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsAcknowledged",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "requestedAt": {
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "requestStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RequestStatus",
+          "required": false,
+          "typeClasses": []
+        },
+        "submittedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "RequestedAt",
+          "displayName": "SubmittedAt",
           "required": true,
           "typeClasses": []
         },
@@ -830,15 +992,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "walletAddresses": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "WalletAddresses",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.submit-exchange-freeze-request",
@@ -847,117 +1000,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-crypto-asset-freeze under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CourtOrder": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -966,9 +1111,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "incidents",
+          "apiName": "incidentRecords",
           "cardinality": "ONE",
-          "displayName": "incidents",
+          "displayName": "incidentRecords",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.FreezeIncident.incident-has-court-order.CourtOrder",
           "objectTypeApiName": "FreezeIncident",
@@ -979,7 +1124,7 @@
         "aliases": [],
         "apiName": "CourtOrder",
         "datasources": [],
-        "description": "A judicial order authorizing blockchain asset freezes, referenced by one or more freeze incidents.",
+        "description": "Judicial authorization record that binds a freeze incident to a specific court order CID.",
         "displayName": "Court Order",
         "icon": {
           "color": "#2D72D2",
@@ -989,6 +1134,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CourtOrder.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1061,12 +1218,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "isValid": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsActive",
-            "rid": "ri.CourtOrder.isActive",
+            "displayName": "IsValid",
+            "rid": "ri.CourtOrder.isValid",
             "status": {
               "type": "active"
             },
@@ -1085,12 +1242,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "issuingAuthority": {
+          "issuingCourt": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "IssuingAuthority",
-            "rid": "ri.CourtOrder.issuingAuthority",
+            "displayName": "IssuingCourt",
+            "rid": "ri.CourtOrder.issuingCourt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "jurisdictionCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "JurisdictionCode",
+            "rid": "ri.CourtOrder.jurisdictionCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CourtOrder.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1103,6 +1284,18 @@
             },
             "displayName": "OrderCid",
             "rid": "ri.CourtOrder.orderCid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CourtOrder.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1143,7 +1336,7 @@
     "FreezeIncident": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1163,17 +1356,43 @@
           "apiName": "freezeRequests",
           "cardinality": "MANY",
           "displayName": "freezeRequests",
-          "linkTypeRid": "ri.FreezeIncident.incident-has-freeze-request.FreezeRequest",
+          "linkTypeRid": "ri.FreezeIncident.incident-has-freeze-requests.FreezeRequest",
           "objectTypeApiName": "FreezeRequest",
           "status": "ACTIVE"
         },
         {
-          "apiName": "agency",
+          "apiName": "walletTraces",
+          "cardinality": "MANY",
+          "displayName": "walletTraces",
+          "linkTypeRid": "ri.FreezeIncident.incident-has-wallet-traces.WalletTrace",
+          "objectTypeApiName": "WalletTrace",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "agencyRecord",
           "cardinality": "ONE",
-          "displayName": "agency",
+          "displayName": "agencyRecord",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.LeAgency.le-agency-opened-incident.FreezeIncident",
+          "linkTypeRid": "ri.LeAgency.agency-opened-incidents.FreezeIncident",
           "objectTypeApiName": "LeAgency",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.crypto-asset-freeze-to-repository-anchor.FreezeIncident",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.crypto-asset-freeze-to-canonical-parent.FreezeIncident",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1181,7 +1400,7 @@
         "aliases": [],
         "apiName": "FreezeIncident",
         "datasources": [],
-        "description": "A law-enforcement incident record that initiates a blockchain asset-freeze investigation, bound to a court order and signed by an LE-agency DID.",
+        "description": "Top-level incident record opened by a law-enforcement agency to initiate a blockchain asset freeze investigation.",
         "displayName": "Freeze Incident",
         "icon": {
           "color": "#2D72D2",
@@ -1191,12 +1410,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "courtOrderCid": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CourtOrderCid",
-            "rid": "ri.FreezeIncident.courtOrderCid",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FreezeIncident.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1275,24 +1494,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "incidentTitle": {
+          "incidentCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "IncidentTitle",
-            "rid": "ri.FreezeIncident.incidentTitle",
+            "displayName": "IncidentCode",
+            "rid": "ri.FreezeIncident.incidentCode",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "leAgencyDid": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LeAgencyDid",
-            "rid": "ri.FreezeIncident.leAgencyDid",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FreezeIncident.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1305,6 +1524,42 @@
             },
             "displayName": "OpenedAt",
             "rid": "ri.FreezeIncident.openedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "openedByAgencyDid": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OpenedByAgencyDid",
+            "rid": "ri.FreezeIncident.openedByAgencyDid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FreezeIncident.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "severityLevel": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "SeverityLevel",
+            "rid": "ri.FreezeIncident.severityLevel",
             "status": {
               "type": "active"
             },
@@ -1357,7 +1612,7 @@
     "FreezeRequest": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1366,20 +1621,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "incident",
+          "apiName": "incidentRecord",
           "cardinality": "ONE",
-          "displayName": "incident",
+          "displayName": "incidentRecord",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.FreezeIncident.incident-has-freeze-request.FreezeRequest",
+          "linkTypeRid": "ri.FreezeIncident.incident-has-freeze-requests.FreezeRequest",
           "objectTypeApiName": "FreezeIncident",
           "status": "ACTIVE"
         },
         {
-          "apiName": "walletTraces",
+          "apiName": "complianceRecords",
           "cardinality": "MANY",
-          "displayName": "walletTraces",
-          "linkTypeRid": "ri.FreezeRequest.freeze-request-has-wallet-trace.WalletTrace",
-          "objectTypeApiName": "WalletTrace",
+          "displayName": "complianceRecords",
+          "linkTypeRid": "ri.FreezeRequest.freeze-request-has-compliance.TravelRuleCompliance",
+          "objectTypeApiName": "TravelRuleCompliance",
           "status": "ACTIVE"
         }
       ],
@@ -1387,7 +1642,7 @@
         "aliases": [],
         "apiName": "FreezeRequest",
         "datasources": [],
-        "description": "A per-exchange freeze request derived from a freeze incident, specifying which wallets to freeze and which exchange to act upon.",
+        "description": "Per-exchange freeze request submitted to a specific exchange under a court order and incident.",
         "displayName": "Freeze Request",
         "icon": {
           "color": "#2D72D2",
@@ -1403,6 +1658,18 @@
             },
             "displayName": "AcknowledgedAt",
             "rid": "ri.FreezeRequest.acknowledgedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FreezeRequest.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1481,24 +1748,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isAcknowledged": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsAcknowledged",
-            "rid": "ri.FreezeRequest.isAcknowledged",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FreezeRequest.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "requestedAt": {
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FreezeRequest.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "requestStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RequestStatus",
+            "rid": "ri.FreezeRequest.requestStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "submittedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "RequestedAt",
-            "rid": "ri.FreezeRequest.requestedAt",
+            "displayName": "SubmittedAt",
+            "rid": "ri.FreezeRequest.submittedAt",
             "status": {
               "type": "active"
             },
@@ -1528,18 +1819,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "walletAddresses": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "WalletAddresses",
-            "rid": "ri.FreezeRequest.walletAddresses",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.FreezeRequest",
@@ -1551,7 +1830,7 @@
     "LeAgency": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1563,7 +1842,7 @@
           "apiName": "openedIncidents",
           "cardinality": "MANY",
           "displayName": "openedIncidents",
-          "linkTypeRid": "ri.LeAgency.le-agency-opened-incident.FreezeIncident",
+          "linkTypeRid": "ri.LeAgency.agency-opened-incidents.FreezeIncident",
           "objectTypeApiName": "FreezeIncident",
           "status": "ACTIVE"
         }
@@ -1572,7 +1851,7 @@
         "aliases": [],
         "apiName": "LeAgency",
         "datasources": [],
-        "description": "A registered law-enforcement agency with a DID identity, authorized to open freeze incidents and sign freeze requests.",
+        "description": "Registered law-enforcement agency record with DID identity and jurisdictional scope.",
         "displayName": "Law Enforcement Agency",
         "icon": {
           "color": "#2D72D2",
@@ -1600,6 +1879,30 @@
             },
             "displayName": "AgencyName",
             "rid": "ri.LeAgency.agencyName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.LeAgency.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "certificationLevel": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "CertificationLevel",
+            "rid": "ri.LeAgency.certificationLevel",
             "status": {
               "type": "active"
             },
@@ -1678,12 +1981,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "jurisdiction": {
+          "jurisdictionScope": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Jurisdiction",
-            "rid": "ri.LeAgency.jurisdiction",
+            "displayName": "JurisdictionScope",
+            "rid": "ri.LeAgency.jurisdictionScope",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.LeAgency.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1696,6 +2011,18 @@
             },
             "displayName": "RegisteredAt",
             "rid": "ri.LeAgency.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.LeAgency.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1736,7 +2063,7 @@
     "TravelRuleCompliance": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1745,12 +2072,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "walletTrace",
+          "apiName": "freezeRequest",
           "cardinality": "ONE",
-          "displayName": "walletTrace",
+          "displayName": "freezeRequest",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.WalletTrace.wallet-trace-has-travel-rule.TravelRuleCompliance",
-          "objectTypeApiName": "WalletTrace",
+          "linkTypeRid": "ri.FreezeRequest.freeze-request-has-compliance.TravelRuleCompliance",
+          "objectTypeApiName": "FreezeRequest",
           "status": "ACTIVE"
         }
       ],
@@ -1758,8 +2085,8 @@
         "aliases": [],
         "apiName": "TravelRuleCompliance",
         "datasources": [],
-        "description": "A FATF Travel Rule compliance record tracking whether a transaction meets cross-border transfer reporting requirements.",
-        "displayName": "Travel Rule Compliance Record",
+        "description": "FATF Travel Rule compliance assessment record for a specific transaction or exchange interaction.",
+        "displayName": "Travel Rule Compliance",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1768,12 +2095,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "beneficiaryVasp": {
+          "assessedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "AssessedAt",
+            "rid": "ri.TravelRuleCompliance.assessedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BeneficiaryVasp",
-            "rid": "ri.TravelRuleCompliance.beneficiaryVasp",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TravelRuleCompliance.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "complianceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ComplianceStatus",
+            "rid": "ri.TravelRuleCompliance.complianceStatus",
             "status": {
               "type": "active"
             },
@@ -1828,6 +2179,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "fatfGuidanceVersion": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FatfGuidanceVersion",
+            "rid": "ri.TravelRuleCompliance.fatfGuidanceVersion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1840,48 +2203,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isCompliant": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsCompliant",
-            "rid": "ri.TravelRuleCompliance.isCompliant",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "originatorVasp": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OriginatorVasp",
-            "rid": "ri.TravelRuleCompliance.originatorVasp",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TravelRuleCompliance.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewedAt": {
+          "remediationRequired": {
             "dataType": {
-              "type": "timestamp"
+              "type": "boolean"
             },
-            "displayName": "ReviewedAt",
-            "rid": "ri.TravelRuleCompliance.reviewedAt",
+            "displayName": "RemediationRequired",
+            "rid": "ri.TravelRuleCompliance.remediationRequired",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "transferAmount": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "TransferAmount",
-            "rid": "ri.TravelRuleCompliance.transferAmount",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TravelRuleCompliance.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewerAgencyDid": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReviewerAgencyDid",
+            "rid": "ri.TravelRuleCompliance.reviewerAgencyDid",
             "status": {
               "type": "active"
             },
@@ -1911,6 +2274,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "violationCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ViolationCount",
+            "rid": "ri.TravelRuleCompliance.violationCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.TravelRuleCompliance",
@@ -1922,7 +2297,7 @@
     "WalletTrace": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1931,20 +2306,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "freezeRequest",
+          "apiName": "incidentRecord",
           "cardinality": "ONE",
-          "displayName": "freezeRequest",
+          "displayName": "incidentRecord",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.FreezeRequest.freeze-request-has-wallet-trace.WalletTrace",
-          "objectTypeApiName": "FreezeRequest",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "travelRuleRecords",
-          "cardinality": "MANY",
-          "displayName": "travelRuleRecords",
-          "linkTypeRid": "ri.WalletTrace.wallet-trace-has-travel-rule.TravelRuleCompliance",
-          "objectTypeApiName": "TravelRuleCompliance",
+          "linkTypeRid": "ri.FreezeIncident.incident-has-wallet-traces.WalletTrace",
+          "objectTypeApiName": "FreezeIncident",
           "status": "ACTIVE"
         }
       ],
@@ -1952,8 +2319,8 @@
         "aliases": [],
         "apiName": "WalletTrace",
         "datasources": [],
-        "description": "An on-chain forensic tracing record linking wallet addresses to transaction history relevant to a freeze incident.",
-        "displayName": "Wallet Trace Record",
+        "description": "On-chain forensic tracing record linking wallet addresses to transactions under investigation.",
+        "displayName": "Wallet Trace",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1962,6 +2329,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WalletTrace.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "chainIdentifier": {
             "dataType": {
               "type": "string"
@@ -2034,6 +2413,42 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isFlaggedForReview": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsFlaggedForReview",
+            "rid": "ri.WalletTrace.isFlaggedForReview",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WalletTrace.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WalletTrace.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "totalValueUsd": {
             "dataType": {
               "type": "double"
@@ -2046,24 +2461,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "traceDepth": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "TraceDepth",
-            "rid": "ri.WalletTrace.traceDepth",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "tracedAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "TracedAt",
             "rid": "ri.WalletTrace.tracedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "transactionCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TransactionCount",
+            "rid": "ri.WalletTrace.transactionCount",
             "status": {
               "type": "active"
             },
@@ -2112,54 +2527,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "cryptoAssetFreezeGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "cryptoAssetFreezeGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.crypto-asset-freeze-to-repository-anchor.FreezeIncident",
+          "objectTypeApiName": "FreezeIncident",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "cryptoAssetFreezeDomainItems",
+          "cardinality": "MANY",
+          "displayName": "cryptoAssetFreezeDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.crypto-asset-freeze-to-canonical-parent.FreezeIncident",
+          "objectTypeApiName": "FreezeIncident",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiCryptoAssetFreeze",
-    "description": "Ontology for law-enforcement-restricted blockchain asset-freeze coordination: incident intake, court-order binding, per-exchange freeze requests, wallet-trace records, and FATF Travel Rule compliance",
+    "description": "Law-enforcement-restricted coordination ontology for blockchain asset freezes — incident intake, per-exchange freeze requests, wallet-trace records, court-order binding, and FATF Travel Rule complianc",
     "displayName": "Crypto Asset Freeze Coordination",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-crypto-asset-freeze-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

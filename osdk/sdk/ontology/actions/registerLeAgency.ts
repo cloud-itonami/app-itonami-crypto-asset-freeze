@@ -23,6 +23,18 @@ export namespace registerLeAgency {
       nullable: false;
       type: 'string';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    certificationLevel: {
+      displayName: 'CertificationLevel';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -59,17 +71,29 @@ export namespace registerLeAgency {
       nullable: true;
       type: 'boolean';
     };
-    jurisdiction: {
-      displayName: 'Jurisdiction';
+    jurisdictionScope: {
+      displayName: 'JurisdictionScope';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     registeredAt: {
       displayName: 'RegisteredAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,12 +110,16 @@ export namespace registerLeAgency {
   };
 
   /**
-   * Registers a new law-enforcement agency with a DID identity, jurisdiction, and active status for freeze authorization.
+   * Registers a new law-enforcement agency with DID identity, jurisdictional scope, and certification level.
    */
   export interface Params {
     readonly agencyDid: ActionParam.PrimitiveType<'string'>;
 
     readonly agencyName: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly certificationLevel?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -105,9 +133,13 @@ export namespace registerLeAgency {
 
     readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly jurisdiction: ActionParam.PrimitiveType<'string'>;
+    readonly jurisdictionScope?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly registeredAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace registerLeAgency {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new law-enforcement agency with a DID identity, jurisdiction, and active status for freeze authorization.
+     * Registers a new law-enforcement agency with DID identity, jurisdictional scope, and certification level.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerLeAgency.Params,
@@ -132,7 +164,7 @@ export namespace registerLeAgency {
 }
 
 /**
- * Registers a new law-enforcement agency with a DID identity, jurisdiction, and active status for freeze authorization.
+ * Registers a new law-enforcement agency with DID identity, jurisdictional scope, and certification level.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
@@ -140,21 +172,25 @@ export namespace registerLeAgency {
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} agencyDid
  * @param {ActionParam.PrimitiveType<"string">} agencyName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"integer">} [certificationLevel]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"string">} jurisdiction
- * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"string">} [jurisdictionScope]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} registeredAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerLeAgency extends ActionDefinition<registerLeAgency.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerLeAgency';
-    description: 'Registers a new law-enforcement agency with a DID identity, jurisdiction, and active status for freeze authorization.';
+    description: 'Registers a new law-enforcement agency with DID identity, jurisdictional scope, and certification level.';
     displayName: 'Register Law Enforcement Agency';
     modifiedEntities: {
       LeAgency: {

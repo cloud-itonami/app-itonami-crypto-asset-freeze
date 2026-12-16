@@ -17,24 +17,34 @@ import type {
 
 export namespace CourtOrder {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'expiresAt'
     | 'governanceStatus'
-    | 'isActive'
     | 'issuedAt'
-    | 'issuingAuthority'
+    | 'issuingCourt'
+    | 'isValid'
+    | 'jurisdictionCode'
+    | 'ontologyVerificationState'
     | 'orderCid'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly incidents: $SingleLinkAccessor<FreezeIncident>;
+    readonly incidentRecords: $SingleLinkAccessor<FreezeIncident>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +84,45 @@ export namespace CourtOrder {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
-     */
-    readonly isActive: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'IssuedAt'
      */
     readonly issuedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IssuingAuthority'
+     *   display name: 'IssuingCourt'
      */
-    readonly issuingAuthority: $PropType['string'] | undefined;
+    readonly issuingCourt: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsValid'
+     */
+    readonly isValid: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'JurisdictionCode'
+     */
+    readonly jurisdictionCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'OrderCid'
      */
     readonly orderCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +165,7 @@ export interface CourtOrder extends $ObjectTypeDefinition {
     strictProps: CourtOrder.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CourtOrder';
-    description: 'A judicial order authorizing blockchain asset freezes, referenced by one or more freeze incidents.';
+    description: 'Judicial authorization record that binds a freeze incident to a specific court order CID.';
     displayName: 'Court Order';
     icon: {
       type: 'blueprint';
@@ -146,18 +174,24 @@ export interface CourtOrder extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      incidents: $ObjectMetadata.Link<FreezeIncident, false>;
+      incidentRecords: $ObjectMetadata.Link<FreezeIncident, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +231,45 @@ export interface CourtOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
-       */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'IssuedAt'
        */
       issuedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IssuingAuthority'
+       *   display name: 'IssuingCourt'
        */
-      issuingAuthority: $PropertyDef<'string', 'nullable', 'single'>;
+      issuingCourt: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsValid'
+       */
+      isValid: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'JurisdictionCode'
+       */
+      jurisdictionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'OrderCid'
        */
       orderCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

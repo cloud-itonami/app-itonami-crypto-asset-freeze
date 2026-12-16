@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-crypto-asset-freeze under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,22 +128,25 @@ export const objFreezeIncident = defineObject({
   apiName: "FreezeIncident",
   displayName: "Freeze Incident",
   pluralDisplayName: "Freeze Incidents",
-  description: "A law-enforcement incident record that initiates a blockchain asset-freeze investigation, bound to a court order and signed by an LE-agency DID.",
+  description: "Top-level incident record opened by a law-enforcement agency to initiate a blockchain asset freeze investigation.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    incidentTitle: str(),
-    courtOrderCid: str(),
-    leAgencyDid: str(),
+    incidentCode: str(),
+    openedByAgencyDid: str(),
     harReference: str(),
     openedAt: ts(),
     status: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    severityLevel: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,21 +156,25 @@ export const objCourtOrder = defineObject({
   apiName: "CourtOrder",
   displayName: "Court Order",
   pluralDisplayName: "Court Orders",
-  description: "A judicial order authorizing blockchain asset freezes, referenced by one or more freeze incidents.",
+  description: "Judicial authorization record that binds a freeze incident to a specific court order CID.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     orderCid: str(),
-    issuingAuthority: str(),
+    issuingCourt: str(),
     issuedAt: ts(),
     expiresAt: ts(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isValid: bool(),
+    jurisdictionCode: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -133,21 +184,23 @@ export const objFreezeRequest = defineObject({
   apiName: "FreezeRequest",
   displayName: "Freeze Request",
   pluralDisplayName: "Freeze Requests",
-  description: "A per-exchange freeze request derived from a freeze incident, specifying which wallets to freeze and which exchange to act upon.",
+  description: "Per-exchange freeze request submitted to a specific exchange under a court order and incident.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     exchangeIdentifier: str(),
-    walletAddresses: str(),
-    requestedAt: ts(),
+    submittedAt: ts(),
     acknowledgedAt: ts(),
-    isAcknowledged: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    requestStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -155,9 +208,9 @@ export const objFreezeRequest = defineObject({
 
 export const objWalletTrace = defineObject({
   apiName: "WalletTrace",
-  displayName: "Wallet Trace Record",
-  pluralDisplayName: "Wallet Trace Records",
-  description: "An on-chain forensic tracing record linking wallet addresses to transaction history relevant to a freeze incident.",
+  displayName: "Wallet Trace",
+  pluralDisplayName: "Wallet Traces",
+  description: "On-chain forensic tracing record linking wallet addresses to transactions under investigation.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -165,37 +218,17 @@ export const objWalletTrace = defineObject({
     entityId: str(),
     walletAddress: str(),
     chainIdentifier: str(),
-    traceDepth: int(),
-    totalValueUsd: dbl(),
     tracedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objTravelRuleCompliance = defineObject({
-  apiName: "TravelRuleCompliance",
-  displayName: "Travel Rule Compliance Record",
-  pluralDisplayName: "Travel Rule Compliance Records",
-  description: "A FATF Travel Rule compliance record tracking whether a transaction meets cross-border transfer reporting requirements.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    originatorVasp: str(),
-    beneficiaryVasp: str(),
-    transferAmount: dbl(),
-    isCompliant: bool(),
-    reviewedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    transactionCount: int(),
+    totalValueUsd: dbl(),
+    isFlaggedForReview: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -205,21 +238,53 @@ export const objLeAgency = defineObject({
   apiName: "LeAgency",
   displayName: "Law Enforcement Agency",
   pluralDisplayName: "Law Enforcement Agencys",
-  description: "A registered law-enforcement agency with a DID identity, authorized to open freeze incidents and sign freeze requests.",
+  description: "Registered law-enforcement agency record with DID identity and jurisdictional scope.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    agencyName: str(),
     agencyDid: str(),
-    jurisdiction: str(),
+    agencyName: str(),
     registeredAt: ts(),
+    jurisdictionScope: str(),
     isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    certificationLevel: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objTravelRuleCompliance = defineObject({
+  apiName: "TravelRuleCompliance",
+  displayName: "Travel Rule Compliance",
+  pluralDisplayName: "Travel Rule Compliances",
+  description: "FATF Travel Rule compliance assessment record for a specific transaction or exchange interaction.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    complianceStatus: str(),
+    assessedAt: ts(),
+    fatfGuidanceVersion: str(),
+    violationCount: int(),
+    remediationRequired: bool(),
+    reviewerAgencyDid: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -239,17 +304,17 @@ export const linkIncidentHasCourtOrder = defineLink({
   toMany: {
     object: objCourtOrder,
     metadata: {
-      apiName: "incidents",
-      displayName: "incidents",
-      pluralDisplayName: "incidents",
+      apiName: "incidentRecords",
+      displayName: "incidentRecords",
+      pluralDisplayName: "incidentRecords",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkIncidentHasFreezeRequest = defineLink({
-  apiName: "incidentHasFreezeRequest",
+export const linkIncidentHasFreezeRequests = defineLink({
+  apiName: "incidentHasFreezeRequests",
   one: {
     object: objFreezeIncident,
     metadata: {
@@ -262,19 +327,19 @@ export const linkIncidentHasFreezeRequest = defineLink({
   toMany: {
     object: objFreezeRequest,
     metadata: {
-      apiName: "incident",
-      displayName: "incident",
-      pluralDisplayName: "incident",
+      apiName: "incidentRecord",
+      displayName: "incidentRecord",
+      pluralDisplayName: "incidentRecord",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkFreezeRequestHasWalletTrace = defineLink({
-  apiName: "freezeRequestHasWalletTrace",
+export const linkIncidentHasWalletTraces = defineLink({
+  apiName: "incidentHasWalletTraces",
   one: {
-    object: objFreezeRequest,
+    object: objFreezeIncident,
     metadata: {
       apiName: "walletTraces",
       displayName: "walletTraces",
@@ -285,6 +350,29 @@ export const linkFreezeRequestHasWalletTrace = defineLink({
   toMany: {
     object: objWalletTrace,
     metadata: {
+      apiName: "incidentRecord",
+      displayName: "incidentRecord",
+      pluralDisplayName: "incidentRecord",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkFreezeRequestHasCompliance = defineLink({
+  apiName: "freezeRequestHasCompliance",
+  one: {
+    object: objFreezeRequest,
+    metadata: {
+      apiName: "complianceRecords",
+      displayName: "complianceRecords",
+      pluralDisplayName: "complianceRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objTravelRuleCompliance,
+    metadata: {
       apiName: "freezeRequest",
       displayName: "freezeRequest",
       pluralDisplayName: "freezeRequest",
@@ -294,31 +382,8 @@ export const linkFreezeRequestHasWalletTrace = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkWalletTraceHasTravelRule = defineLink({
-  apiName: "walletTraceHasTravelRule",
-  one: {
-    object: objWalletTrace,
-    metadata: {
-      apiName: "travelRuleRecords",
-      displayName: "travelRuleRecords",
-      pluralDisplayName: "travelRuleRecords",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objTravelRuleCompliance,
-    metadata: {
-      apiName: "walletTrace",
-      displayName: "walletTrace",
-      pluralDisplayName: "walletTrace",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkLeAgencyOpenedIncident = defineLink({
-  apiName: "leAgencyOpenedIncident",
+export const linkAgencyOpenedIncidents = defineLink({
+  apiName: "agencyOpenedIncidents",
   one: {
     object: objLeAgency,
     metadata: {
@@ -331,26 +396,72 @@ export const linkLeAgencyOpenedIncident = defineLink({
   toMany: {
     object: objFreezeIncident,
     metadata: {
-      apiName: "agency",
-      displayName: "agency",
-      pluralDisplayName: "agency",
+      apiName: "agencyRecord",
+      displayName: "agencyRecord",
+      pluralDisplayName: "agencyRecord",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "cryptoAssetFreezeToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "cryptoAssetFreezeGovernedRecords",
+      displayName: "cryptoAssetFreezeGovernedRecords",
+      pluralDisplayName: "cryptoAssetFreezeGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objFreezeIncident,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "cryptoAssetFreezeToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "cryptoAssetFreezeDomainItems",
+      displayName: "cryptoAssetFreezeDomainItems",
+      pluralDisplayName: "cryptoAssetFreezeDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objFreezeIncident,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionOpenFreezeIncident = defineCreateObjectAction({
   objectType: objFreezeIncident,
   apiName: "open-freeze-incident",
   displayName: "Open Freeze Incident",
-  description: "Creates a new freeze incident record bound to a court order, requiring a caller DID with performer.role = law-enforcement and a valid HAR reference.",
+  description: "Creates a new freeze incident record under a law-enforcement agency DID with a per-incident HAR reference.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    incidentTitle: reqStr(),
-    courtOrderCid: reqStr(),
-    leAgencyDid: reqStr(),
+    incidentCode: reqStr(),
+    openedByAgencyDid: reqStr(),
+    harReference: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -363,13 +474,13 @@ export const actionSubmitExchangeFreezeRequest = defineCreateObjectAction({
   objectType: objFreezeRequest,
   apiName: "submit-exchange-freeze-request",
   displayName: "Submit Exchange Freeze Request",
-  description: "Submits a per-exchange freeze request under an existing freeze incident, specifying target wallet addresses and exchange identifier.",
+  description: "Submits a freeze request to a specific exchange, binding it to a court order CID and incident.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     exchangeIdentifier: reqStr(),
-    walletAddresses: reqStr(),
-    requestedAt: reqTs(),
+    submittedAt: reqTs(),
+    acknowledgedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -382,32 +493,13 @@ export const actionRecordWalletTrace = defineCreateObjectAction({
   objectType: objWalletTrace,
   apiName: "record-wallet-trace",
   displayName: "Record Wallet Trace",
-  description: "Appends an on-chain forensic tracing record to a freeze request, capturing wallet address, chain, trace depth, and estimated value.",
+  description: "Records an on-chain forensic trace linking a wallet address to transactions under investigation.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     walletAddress: reqStr(),
     chainIdentifier: reqStr(),
-    traceDepth: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionReviewTravelRuleCompliance = defineCreateObjectAction({
-  objectType: objTravelRuleCompliance,
-  apiName: "review-travel-rule-compliance",
-  displayName: "Review Travel Rule Compliance",
-  description: "Marks a Travel Rule compliance record as reviewed and sets the isCompliant flag based on FATF cross-border transfer requirements.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    originatorVasp: reqStr(),
-    beneficiaryVasp: reqStr(),
-    transferAmount: reqDbl(),
+    tracedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -420,13 +512,32 @@ export const actionRegisterLeAgency = defineCreateObjectAction({
   objectType: objLeAgency,
   apiName: "register-le-agency",
   displayName: "Register Law Enforcement Agency",
-  description: "Registers a new law-enforcement agency with a DID identity, jurisdiction, and active status for freeze authorization.",
+  description: "Registers a new law-enforcement agency with DID identity, jurisdictional scope, and certification level.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    agencyName: reqStr(),
     agencyDid: reqStr(),
-    jurisdiction: reqStr(),
+    agencyName: reqStr(),
+    registeredAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionReviewTravelRuleCompliance = defineCreateObjectAction({
+  objectType: objTravelRuleCompliance,
+  apiName: "review-travel-rule-compliance",
+  displayName: "Review Travel Rule Compliance",
+  description: "Performs or updates a FATF Travel Rule compliance assessment for a freeze request.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    complianceStatus: reqStr(),
+    assessedAt: reqTs(),
+    fatfGuidanceVersion: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

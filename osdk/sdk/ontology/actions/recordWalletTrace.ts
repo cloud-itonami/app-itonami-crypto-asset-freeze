@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordWalletTrace {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     chainIdentifier: {
       displayName: 'ChainIdentifier';
       multiplicity: false;
@@ -47,6 +53,24 @@ export namespace recordWalletTrace {
       nullable: false;
       type: 'string';
     };
+    isFlaggedForReview: {
+      displayName: 'IsFlaggedForReview';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     totalValueUsd: {
       displayName: 'TotalValueUsd';
       multiplicity: false;
@@ -56,13 +80,13 @@ export namespace recordWalletTrace {
     tracedAt: {
       displayName: 'TracedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
-    traceDepth: {
-      displayName: 'TraceDepth';
+    transactionCount: {
+      displayName: 'TransactionCount';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'integer';
     };
     updatedAt: {
@@ -86,9 +110,11 @@ export namespace recordWalletTrace {
   };
 
   /**
-   * Appends an on-chain forensic tracing record to a freeze request, capturing wallet address, chain, trace depth, and estimated value.
+   * Records an on-chain forensic trace linking a wallet address to transactions under investigation.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly chainIdentifier: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -101,11 +127,17 @@ export namespace recordWalletTrace {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly isFlaggedForReview?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly totalValueUsd?: ActionParam.PrimitiveType<'double'> | null;
 
-    readonly tracedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly tracedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly traceDepth: ActionParam.PrimitiveType<'integer'>;
+    readonly transactionCount?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace recordWalletTrace {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Appends an on-chain forensic tracing record to a freeze request, capturing wallet address, chain, trace depth, and estimated value.
+     * Records an on-chain forensic trace linking a wallet address to transactions under investigation.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordWalletTrace.Params,
@@ -132,21 +164,25 @@ export namespace recordWalletTrace {
 }
 
 /**
- * Appends an on-chain forensic tracing record to a freeze request, capturing wallet address, chain, trace depth, and estimated value.
+ * Records an on-chain forensic trace linking a wallet address to transactions under investigation.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} chainIdentifier
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} [isFlaggedForReview]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"double">} [totalValueUsd]
- * @param {ActionParam.PrimitiveType<"timestamp">} [tracedAt]
- * @param {ActionParam.PrimitiveType<"integer">} traceDepth
+ * @param {ActionParam.PrimitiveType<"timestamp">} tracedAt
+ * @param {ActionParam.PrimitiveType<"integer">} [transactionCount]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  * @param {ActionParam.PrimitiveType<"string">} walletAddress
@@ -154,7 +190,7 @@ export namespace recordWalletTrace {
 export interface recordWalletTrace extends ActionDefinition<recordWalletTrace.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordWalletTrace';
-    description: 'Appends an on-chain forensic tracing record to a freeze request, capturing wallet address, chain, trace depth, and estimated value.';
+    description: 'Records an on-chain forensic trace linking a wallet address to transactions under investigation.';
     displayName: 'Record Wallet Trace';
     modifiedEntities: {
       WalletTrace: {
